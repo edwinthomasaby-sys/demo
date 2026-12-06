@@ -122,6 +122,34 @@ h1 {
     color: #5275ad;
 }
 
+.progress {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+#progress-bar {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e8eef6;
+}
+
+#progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #5275ad;
+    transition: width 220ms ease;
+}
+
+#progress-label {
+    color: #728096;
+    font-size: 12px;
+}
+
 .filters {
     display: flex;
     gap: 6px;

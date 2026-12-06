@@ -1,5 +1,6 @@
 const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-input");
+const priorityInput = document.querySelector("#task-priority");
 const list = document.querySelector("#task-list");
 const count = document.querySelector("#task-count");
 const clearCompleted = document.querySelector("#clear-completed");
@@ -40,9 +41,23 @@ function renderTasks() {
             renderTasks();
         });
 
+        const content = document.createElement("div");
+        content.className = "task-content";
+
         const text = document.createElement("span");
         text.className = "task-text";
         text.textContent = task.text;
+
+        const priority = task.priority || "normal";
+        const priorityLabel = {
+            normal: "Normal",
+            important: "Important",
+            "very-important": "Very important"
+        }[priority] || "Normal";
+        const priorityBadge = document.createElement("span");
+        priorityBadge.className = `priority-badge priority-${priority}`;
+        priorityBadge.textContent = priorityLabel;
+        content.append(text, priorityBadge);
 
         const remove = document.createElement("button");
         remove.className = "remove";
@@ -55,7 +70,7 @@ function renderTasks() {
             renderTasks();
         });
 
-        item.append(checkbox, text, remove);
+        item.append(checkbox, content, remove);
         list.append(item);
     });
 
@@ -71,6 +86,7 @@ form.addEventListener("submit", (event) => {
     tasks.unshift({
         id: crypto.randomUUID(),
         text,
+        priority: priorityInput.value,
         done: false
     });
 

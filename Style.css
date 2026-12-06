@@ -122,6 +122,31 @@ h1 {
     color: #5275ad;
 }
 
+.filters {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.filter {
+    flex: 1;
+    height: 36px;
+    border: 1px solid #dde5ef;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #728096;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.filter.active {
+    border-color: #5275ad;
+    background: #eef3fa;
+    color: #5275ad;
+    font-weight: 700;
+}
+
 #task-list {
     display: grid;
     gap: 8px;

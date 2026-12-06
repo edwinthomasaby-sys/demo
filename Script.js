@@ -5,8 +5,10 @@ const list = document.querySelector("#task-list");
 const count = document.querySelector("#task-count");
 const clearCompleted = document.querySelector("#clear-completed");
 const dateLabel = document.querySelector("#date");
+const filters = document.querySelectorAll(".filter");
 
 let tasks = JSON.parse(localStorage.getItem("simple-tasks")) || [];
+let activeFilter = "all";
 
 dateLabel.textContent = new Intl.DateTimeFormat("en", {
     weekday: "long",
@@ -26,7 +28,13 @@ function updateCount() {
 function renderTasks() {
     list.replaceChildren();
 
-    tasks.forEach((task) => {
+    const visibleTasks = tasks.filter((task) => {
+        if (activeFilter === "active") return !task.done;
+        if (activeFilter === "completed") return task.done;
+        return true;
+    });
+
+    visibleTasks.forEach((task) => {
         const item = document.createElement("li");
         item.className = `task${task.done ? " completed" : ""}`;
 
@@ -99,6 +107,18 @@ clearCompleted.addEventListener("click", () => {
     tasks = tasks.filter((task) => !task.done);
     saveTasks();
     renderTasks();
+});
+
+filters.forEach((filter) => {
+    filter.addEventListener("click", () => {
+        activeFilter = filter.dataset.filter;
+        filters.forEach((button) => {
+            const isActive = button === filter;
+            button.classList.toggle("active", isActive);
+            button.setAttribute("aria-pressed", String(isActive));
+        });
+        renderTasks();
+    });
 });
 
 renderTasks();

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <main class="app">
+        <header>
+            <p class="eyebrow">Today</p>
+            <h1>My Tasks</h1>
+            <p id="date"></p>
+        </header>
+
+        <form id="task-form" autocomplete="off">
+            <label class="sr-only" for="task-input">New task</label>
+            <input id="task-input" type="text" placeholder="Add a task..." maxlength="80">
+            <button type="submit" aria-label="Add task">+</button>
+        </form>
+
+        <div class="summary">
+            <span id="task-count">0 tasks</span>
+            <button id="clear-completed" type="button">Clear completed</button>
+        </div>
+
+        <ul id="task-list"></ul>
+    </main>
+
+    <script src="Script.js"></script>
+</body>
+</html>

@@ -31,6 +31,13 @@
             <button id="clear-completed" type="button">Clear completed</button>
         </div>
 
+        <div class="progress" aria-label="Task progress">
+            <div id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="progress-fill"></div>
+            </div>
+            <span id="progress-label">0% complete</span>
+        </div>
+
         <div class="filters" aria-label="Filter tasks">
             <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
             <button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>

@@ -6,6 +6,9 @@ const count = document.querySelector("#task-count");
 const clearCompleted = document.querySelector("#clear-completed");
 const dateLabel = document.querySelector("#date");
 const filters = document.querySelectorAll(".filter");
+const progressBar = document.querySelector("#progress-bar");
+const progressFill = document.querySelector("#progress-fill");
+const progressLabel = document.querySelector("#progress-label");
 
 let tasks = JSON.parse(localStorage.getItem("simple-tasks")) || [];
 let activeFilter = "all";
@@ -22,7 +25,13 @@ function saveTasks() {
 
 function updateCount() {
     const remaining = tasks.filter((task) => !task.done).length;
+    const completed = tasks.length - remaining;
+    const percentage = tasks.length === 0 ? 0 : Math.round((completed / tasks.length) * 100);
+
     count.textContent = `${remaining} ${remaining === 1 ? "task" : "tasks"} left`;
+    progressFill.style.width = `${percentage}%`;
+    progressBar.setAttribute("aria-valuenow", String(percentage));
+    progressLabel.textContent = `${percentage}% complete`;
 }
 
 function renderTasks() {
